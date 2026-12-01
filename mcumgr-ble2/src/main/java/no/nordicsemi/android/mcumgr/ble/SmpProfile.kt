@@ -34,6 +34,7 @@ import no.nordicsemi.kotlin.ble.client.Profile
 import no.nordicsemi.kotlin.ble.client.RemoteCharacteristic
 import no.nordicsemi.kotlin.ble.client.RemoteService
 import no.nordicsemi.kotlin.ble.client.RemoteServices
+import no.nordicsemi.kotlin.ble.core.ConnectionState
 import no.nordicsemi.kotlin.ble.core.WriteType
 import no.nordicsemi.kotlin.ble.core.util.MergeResult
 import no.nordicsemi.kotlin.ble.core.util.chunked
@@ -283,6 +284,12 @@ internal class SmpProfile @JvmOverloads constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                // The link was lost while the service was opening. That says nothing about
+                // the service, so it must not be reported as not supported. The transport reports
+                // the disconnection.
+                if (peripheral.state.value !is ConnectionState.Connected) {
+                    throw CancellationException("The device disconnected", e)
+                }
                 // The service is there, but it cannot be used. As this profile is attached as
                 // optional, the device is not disconnected: report the same outcome as for
                 // a device that does not have the service at all.

@@ -3,14 +3,17 @@ package no.nordicsemi.android.mcumgr.ble
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -18,6 +21,7 @@ import no.nordicsemi.android.mcumgr.McuManager
 import no.nordicsemi.android.mcumgr.McuMgrCallback
 import no.nordicsemi.android.mcumgr.McuMgrHeader
 import no.nordicsemi.android.mcumgr.McuMgrScheme
+import no.nordicsemi.android.mcumgr.McuMgrTransport
 import no.nordicsemi.android.mcumgr.ble.callback.TransactionTimeoutException
 import no.nordicsemi.android.mcumgr.ble.exception.McuMgrDisconnectedException
 import no.nordicsemi.android.mcumgr.exception.InsufficientMtuException
@@ -29,10 +33,8 @@ import no.nordicsemi.android.mcumgr.util.CBOR
 import no.nordicsemi.kotlin.ble.client.android.CentralManager
 import no.nordicsemi.kotlin.ble.client.android.mock.mock
 import no.nordicsemi.kotlin.ble.client.mock.AddressType
-import no.nordicsemi.kotlin.ble.client.mock.MockPeripheral
+import no.nordicsemi.kotlin.ble.client.mock.MockPeripheralServer
 import no.nordicsemi.kotlin.ble.client.mock.PeripheralSpec
-import no.nordicsemi.kotlin.ble.client.mock.PeripheralSpecEventHandler
-import no.nordicsemi.kotlin.ble.client.mock.internal.MockRemoteCharacteristic
 import no.nordicsemi.kotlin.ble.core.CharacteristicProperty
 import no.nordicsemi.kotlin.ble.core.Permission
 import org.junit.After
@@ -43,9 +45,9 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 
@@ -99,8 +101,29 @@ class McuMgrBleTransportTest {
     /**
      * An SMP server that answers the Mcu Manager params command and echoes the echo command,
      * recording the echoed strings in the order the requests arrived.
+     *
+     * It is a GATT server of a simulated peripheral. The commands written by the client are
+     * handled by the SMP characteristic, which answers them with notifications.
+     *
+     * @param scope The scope of the server.
      */
-    private class EchoDevice : PeripheralSpecEventHandler {
+    private class EchoDevice(scope: CoroutineScope) {
+        /** The GATT server hosted by the simulated peripheral. */
+        val server = MockPeripheralServer(scope) {
+            Service(DefaultMcuMgrUuidConfig.serviceUuid) {
+                Characteristic(
+                    uuid = DefaultMcuMgrUuidConfig.characteristicUuid,
+                    properties = setOf(
+                        CharacteristicProperty.WRITE_WITHOUT_RESPONSE,
+                        CharacteristicProperty.NOTIFY,
+                    ),
+                    permissions = setOf(Permission.WRITE),
+                )
+            }
+        }
+
+        private val smp = server.services.value.single().characteristics.single()
+
         val received: MutableList<String> = Collections.synchronizedList(mutableListOf())
 
         /**
@@ -129,10 +152,6 @@ class McuMgrBleTransportTest {
         @Volatile
         var notificationLength: Int? = null
 
-        /** When true, writing the echo command fails on the client side. */
-        @Volatile
-        var failsEcho = false
-
         /** When true, the device holds its answers to the echo command until [answerHeld]. */
         @Volatile
         var holdsAnswers = false
@@ -144,31 +163,35 @@ class McuMgrBleTransportTest {
         /** Completes when the device has received the params command. */
         val paramsReceived = CompletableDeferred<Unit>()
 
-        private val held = mutableListOf<() -> Unit>()
+        /** The answers held by the device, in the order the requests arrived. */
+        private val held = Channel<suspend () -> Unit>(Channel.UNLIMITED)
 
         /** Sends the answers held so far. */
-        fun answerHeld() {
-            val answers = synchronized(held) { held.toList().also { held.clear() } }
-            answers.forEach { it() }
+        suspend fun answerHeld() {
+            while (true) {
+                val answer = held.tryReceive().getOrNull() ?: break
+                answer()
+            }
         }
 
-        override fun onWriteCommand(
-            peripheral: MockPeripheral,
-            characteristic: MockRemoteCharacteristic,
-            value: ByteArray
-        ) {
+        init {
+            // Handles the commands in the order they were written. Started undispatched, so that
+            // it collects before the first command is written.
+            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                smp.writes.collect { handle(it.value) }
+            }
+        }
+
+        private suspend fun handle(value: ByteArray) {
             val header = McuMgrHeader.fromBytes(value)
-            val answer = { response: Map<String, Any> ->
+            suspend fun answer(response: Map<String, Any>) {
                 val packet = McuManager.buildPacket(
                     McuMgrScheme.BLE, header.op + 1, header.flags, header.groupId,
                     header.sequenceNum, header.commandId, response
                 )
                 // A long answer does not fit in a notification, so it is segmented.
                 packet.toList().chunked(notificationLength ?: packet.size).forEach { segment ->
-                    peripheral.simulateValueUpdate(
-                        handle = characteristic.instanceId,
-                        value = segment.toByteArray()
-                    )
+                    smp.update(segment.toByteArray())
                 }
             }
             when (header.commandId) {
@@ -176,14 +199,12 @@ class McuMgrBleTransportTest {
                     val params = paramsReturnCode?.let { mapOf("rc" to it) }
                         ?: mapOf("buf_size" to BUFFER_SIZE, "buf_count" to 4)
                     when {
-                        holdsParams -> synchronized(held) { held += { answer(params) } }
+                        holdsParams -> held.trySend { answer(params) }
                         answersParams -> answer(params)
                     }
                     paramsReceived.complete(Unit)
                 }
                 ID_ECHO -> {
-                    // The mock fails the write with it.
-                    if (failsEcho) throw IllegalStateException("Write failed")
                     val echo = CBOR.getString(value.copyOfRange(McuMgrHeader.HEADER_LENGTH, value.size), "d")
                     val response = echoReturnCode?.let { mapOf("rc" to it) } ?: mapOf("r" to echo)
                     when {
@@ -191,7 +212,7 @@ class McuMgrBleTransportTest {
                         holdsAnswers -> {
                             // Held before the request is recorded, so that answerHeld() sends
                             // the answer once a test sees the request.
-                            synchronized(held) { held += { answer(response) } }
+                            held.trySend { answer(response) }
                             received += echo
                         }
                         else -> {
@@ -228,40 +249,26 @@ class McuMgrBleTransportTest {
         suspend fun await(): Result<String> = first.await()
     }
 
-    private val device = EchoDevice()
     private val mockScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val device = EchoDevice(mockScope)
     private val dispatcher = ReorderingDispatcher()
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
-    private val manager = CentralManager.Factory.mock(scope = mockScope).apply {
-        simulatePeripherals(
-            listOf(
-                PeripheralSpec.simulatePeripheral(
-                    identifier = ADDRESS,
-                    // Android assumes PUBLIC address type for devices that weren't scanned.
-                    addressType = AddressType.PUBLIC,
-                ) {
-                    advertising {
-                        CompleteLocalName("SMP")
-                    }
-                    connectable(
-                        name = "SMP",
-                        maxAttMtu = 247,
-                        eventHandler = device,
-                    ) {
-                        Service(DefaultMcuMgrUuidConfig.serviceUuid) {
-                            Characteristic(
-                                uuid = DefaultMcuMgrUuidConfig.characteristicUuid,
-                                properties = setOf(
-                                    CharacteristicProperty.WRITE_WITHOUT_RESPONSE,
-                                    CharacteristicProperty.NOTIFY,
-                                ),
-                                permissions = setOf(Permission.WRITE),
-                            )
-                        }
-                    }
-                }
-            )
+    private val spec = PeripheralSpec.simulatePeripheral(
+        identifier = ADDRESS,
+        // Android assumes PUBLIC address type for devices that weren't scanned.
+        addressType = AddressType.PUBLIC,
+    ) {
+        advertising {
+            CompleteLocalName("SMP")
+        }
+        connectable(
+            name = "SMP",
+            maxAttMtu = 247,
+            server = device.server,
         )
+    }
+    private val manager = CentralManager.mock(scope = mockScope).apply {
+        simulatePeripherals(listOf(spec))
     }
     private val peripheral = checkNotNull(manager.getPeripheralById(ADDRESS))
     private val transport = McuMgrBleTransport(manager, peripheral, scope)
@@ -311,7 +318,7 @@ class McuMgrBleTransportTest {
 
         // All the requests reach the device before it answers any, so the transport does
         // not wait for a response before sending the next request.
-        while (device.received.size < REQUESTS) delay(10)
+        while (device.received.size < REQUESTS) delay(10.milliseconds)
         assertEquals(List(REQUESTS) { "$it" }, device.received)
 
         device.answerHeld()
@@ -416,7 +423,7 @@ class McuMgrBleTransportTest {
 
         // Only the coroutine sharing the state of the transport is left, so that a released
         // transport is not kept by an application using one scope for many transports.
-        while (scope.coroutineContext.job.children.count() > 1) delay(10)
+        while (scope.coroutineContext.job.children.count() > 1) delay(10.milliseconds)
     }
 
     @Test
@@ -425,7 +432,7 @@ class McuMgrBleTransportTest {
         device.answersEcho = false
 
         val requests = List(3) { transport.sendEcho("$it") }
-        while (device.received.size < requests.size) delay(10)
+        while (device.received.size < requests.size) delay(10.milliseconds)
         scope.cancel()
 
         requests.forEach { assertIs<McuMgrDisconnectedException>(it.await().exceptionOrNull()) }
@@ -452,7 +459,7 @@ class McuMgrBleTransportTest {
         // As when the scope belongs to withTimeout(), which times out. Canceled on the transport's
         // thread, so that the connection cannot close and fail the request before it is canceled.
         val timeout = assertFailsWith<TimeoutCancellationException> {
-            withTimeout(1) { awaitCancellation() }
+            withTimeout(1.milliseconds) { awaitCancellation() }
         }
         withContext(dispatcher) { scope.cancel(timeout) }
 
@@ -509,23 +516,85 @@ class McuMgrBleTransportTest {
     }
 
     @Test
-    fun `a request whose write fails is reported once`() = transportTest {
-        val timedOut = transport.awaitLog("timed out")
+    fun `a request awaiting its response fails with a disconnection when the device disconnects`() = transportTest {
         transport.connect()
-        device.failsEcho = true
+        device.answersEcho = false
+        val request = transport.sendEcho("0", timeout = 10_000)
+        while (device.received.isEmpty()) delay(10.milliseconds)
 
-        // The write fails, and the SMP session takes the request out, so it does not time out.
-        val request = transport.sendEcho("0", timeout = 300)
-        val error = request.await().exceptionOrNull()
-        assertIs<McuMgrException>(error)
-        assertTrue(error.cause !is TransactionTimeoutException, "The write failure was not reported")
-        delay(600)
-        assertFalse(timedOut.isCompleted, "The request timed out after its write failed")
+        spec.simulateDisconnection()
 
-        // The request is not reported again, and the transport goes on.
-        device.failsEcho = false
-        assertEquals("1", transport.sendEcho("1").await().getOrThrow())
+        // The link is lost, which is not a timeout of the request.
+        assertIs<McuMgrDisconnectedException>(request.await().exceptionOrNull())
         assertEquals(1, request.count)
+    }
+
+    @Test
+    fun `all requests awaiting their responses fail when the device disconnects`() = transportTest {
+        transport.connect()
+        device.answersEcho = false
+        val requests = List(REQUESTS) { transport.sendEcho("$it", timeout = 10_000) }
+        while (device.received.size < REQUESTS) delay(10.milliseconds)
+
+        spec.simulateDisconnection()
+
+        requests.forEach { assertIs<McuMgrDisconnectedException>(it.await().exceptionOrNull()) }
+        // Each request is reported once, which is also checked when the test ends.
+        requests.forEach { assertEquals(1, it.count) }
+    }
+
+    @Test
+    fun `a request waiting for the connection fails when the device disconnects`() = transportTest {
+        // The SMP service opens only when the request for the params times out, after a second.
+        device.answersParams = false
+        val request = transport.sendEcho("0", timeout = 10_000)
+        device.paramsReceived.await()
+
+        spec.simulateDisconnection()
+
+        assertIs<McuMgrDisconnectedException>(request.await().exceptionOrNull())
+        assertTrue(device.received.isEmpty(), "The request must not reach a device that is not connected")
+    }
+
+    @Test
+    fun `the transport connects again for the next request after the device disconnected`() = transportTest {
+        transport.connect()
+        device.answersEcho = false
+        val lost = transport.sendEcho("lost", timeout = 10_000)
+        while (device.received.isEmpty()) delay(10.milliseconds)
+        spec.simulateDisconnection()
+        assertIs<McuMgrDisconnectedException>(lost.await().exceptionOrNull())
+
+        device.answersEcho = true
+
+        assertEquals("again", transport.sendEcho("again").await().getOrThrow())
+        assertEquals(listOf("lost", "again"), device.received)
+    }
+
+    @Test
+    fun `observers are told once when the device disconnects`() = transportTest {
+        val connected = AtomicInteger()
+        val disconnected = AtomicInteger()
+        val disconnectedCall = CompletableDeferred<Unit>()
+        transport.addObserver(object : McuMgrTransport.ConnectionObserver {
+            override fun onConnected() {
+                connected.incrementAndGet()
+            }
+
+            override fun onDisconnected() {
+                disconnected.incrementAndGet()
+                disconnectedCall.complete(Unit)
+            }
+        })
+        transport.connect()
+        assertEquals(1, connected.get())
+
+        spec.simulateDisconnection()
+        disconnectedCall.await()
+        // Nothing else is reported later.
+        delay(300.milliseconds)
+
+        assertEquals(1, disconnected.get())
     }
 
     /**
