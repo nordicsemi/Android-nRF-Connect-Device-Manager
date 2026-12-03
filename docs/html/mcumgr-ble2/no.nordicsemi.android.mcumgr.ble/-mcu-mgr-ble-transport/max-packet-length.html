@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">3.5.0-alpha03
+        <div class="library-version" id="library-version">3.5.0-beta01
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -94,7 +94,7 @@
   <div class="cover ">
     <h1 class="cover"><span>max</span><wbr><span>Packet</span><wbr><span><span>Length</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble2/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="max-packet-length.html">maxPacketLength</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><p class="paragraph">The maximum length of an SMP packet the device can accept, or null when the transport is <a href="-state/-disconnected/index.html">Disconnected</a>.</p><p class="paragraph">This is the size of the reassembly buffer on the device side, read with <a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.managers/-default-manager/params.html">DefaultManager.params()</a> when the connection opens. Devices that do not report it accept a single write, that is <i>ATT MTU - 3</i> bytes. Packets longer than this value fail with <a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.exception/-insufficient-mtu-exception/index.html">InsufficientMtuException</a>.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble2/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="max-packet-length.html">maxPacketLength</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><p class="paragraph">The maximum length of an SMP packet the device can accept, or null when the transport is <a href="-state/-disconnected/index.html">Disconnected</a>.</p><p class="paragraph">This is the size of the reassembly buffer on the device side, read with <a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.managers/-default-manager/params.html">DefaultManager.params()</a> when the connection opens. Devices that do not report it accept a single write, that is <em>ATT MTU - 3</em> bytes. Packets longer than this value fail with <a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.exception/-insufficient-mtu-exception/index.html">InsufficientMtuException</a>.</p></div></div>
 </div>
     <div class="footer">
         <div class="footer--container">

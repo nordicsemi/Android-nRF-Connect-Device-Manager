@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">3.5.0-alpha03
+        <div class="library-version" id="library-version">3.5.0-beta01
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -110,7 +110,131 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object.</div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>handler<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/os/Handler.html">Handler</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object with a handler to run the <span data-unresolved-link="no.nordicsemi.android.ble/BleManager///PointingToDeclaration/">BleManager</span> and asynchronous callbacks.</div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>handler<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/os/Handler.html">Handler</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>uuidConfig<span class="token operator">: </span><a href="../-uuid-config/index.html">UuidConfig</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object with a handler to run the <span data-unresolved-link="no.nordicsemi.android.ble/BleManager///PointingToDeclaration/">BleManager</span> and asynchronous callbacks.</div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object.</div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a><span class="token punctuation">, </span></span><span class="parameter ">handler<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/os/Handler.html">Handler</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object with a handler to run the <span data-unresolved-link="no.nordicsemi.android.ble/BleManager///PointingToDeclaration/">BleManager</span> and asynchronous callbacks.</div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">context<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/content/Context.html">Context</a><span class="token punctuation">, </span></span><span class="parameter ">device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a><span class="token punctuation">, </span></span><span class="parameter ">handler<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/os/Handler.html">Handler</a><span class="token punctuation">, </span></span><span class="parameter ">uuidConfig<span class="token operator">: </span><a href="../-uuid-config/index.html">UuidConfig</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Construct a McuMgrBleTransport object with a handler to run the <span data-unresolved-link="no.nordicsemi.android.ble/BleManager///PointingToDeclaration/">BleManager</span> and asynchronous callbacks.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Companion properties</h2>
+        <div class="table"><a data-name="552320987%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_CONSENT" id="552320987%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#552320987%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>CONSENT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="552320987%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#552320987%2FProperties%2F1747730993">PAIRING_VARIANT_CONSENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1706999420%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_DISPLAY_PASSKEY" id="-1706999420%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-1706999420%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>DISPLAY_</span><wbr><span>PASSKEY</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1706999420%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#-1706999420%2FProperties%2F1747730993">PAIRING_VARIANT_DISPLAY_PASSKEY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-943623107%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_DISPLAY_PIN" id="-943623107%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-943623107%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>DISPLAY_</span><wbr><span>PIN</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-943623107%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#-943623107%2FProperties%2F1747730993">PAIRING_VARIANT_DISPLAY_PIN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="232774488%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_OOB_CONSENT" id="232774488%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#232774488%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>OOB_</span><wbr><span>CONSENT</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="232774488%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#232774488%2FProperties%2F1747730993">PAIRING_VARIANT_OOB_CONSENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">6</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1613243079%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PASSKEY" id="1613243079%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1613243079%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PASSKEY</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1613243079%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1613243079%2FProperties%2F1747730993">PAIRING_VARIANT_PASSKEY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-4069691%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PASSKEY_CONFIRMATION" id="-4069691%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#-4069691%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PASSKEY_</span><wbr><span><span>CONFIRMATION</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-4069691%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#-4069691%2FProperties%2F1747730993">PAIRING_VARIANT_PASSKEY_CONFIRMATION</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">2</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1937338112%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PIN" id="1937338112%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="index.html#1937338112%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PIN</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1937338112%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1937338112%2FProperties%2F1747730993">PAIRING_VARIANT_PIN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1974256142%2FProperties%2F1747730993" anchor-label="SMP_SERVICE_UUID" id="1974256142%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-s-m-p_-s-e-r-v-i-c-e_-u-u-i-d.html"><span>SMP_</span><wbr><span>SERVICE_</span><wbr><span>UUID</span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1974256142%2FProperties%2F1747730993"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-m-p_-s-e-r-v-i-c-e_-u-u-i-d.html"><strike>SMP_SERVICE_UUID</strike></a><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/UUID.html">UUID</a></div><div class="brief ">The SMP service UUID.</div></div></div>
                 </div>
               </div>
             </div>
@@ -149,126 +273,6 @@
               </div>
             </div>
           </div>
-<a data-name="-786202376%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_CONSENT" id="-786202376%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#-786202376%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>CONSENT</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-786202376%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#-786202376%2FProperties%2F1747730993">PAIRING_VARIANT_CONSENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">3</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="-610905631%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_DISPLAY_PASSKEY" id="-610905631%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#-610905631%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>DISPLAY_</span><wbr><span>PASSKEY</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-610905631%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#-610905631%2FProperties%2F1747730993">PAIRING_VARIANT_DISPLAY_PASSKEY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">4</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1335551962%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_DISPLAY_PIN" id="1335551962%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#1335551962%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>DISPLAY_</span><wbr><span>PIN</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1335551962%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1335551962%2FProperties%2F1747730993">PAIRING_VARIANT_DISPLAY_PIN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">5</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1014981813%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_OOB_CONSENT" id="1014981813%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#1014981813%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>OOB_</span><wbr><span>CONSENT</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1014981813%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1014981813%2FProperties%2F1747730993">PAIRING_VARIANT_OOB_CONSENT</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">6</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1149655780%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PASSKEY" id="1149655780%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#1149655780%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PASSKEY</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1149655780%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1149655780%2FProperties%2F1747730993">PAIRING_VARIANT_PASSKEY</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="1585931362%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PASSKEY_CONFIRMATION" id="1585931362%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#1585931362%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PASSKEY_</span><wbr><span><span>CONFIRMATION</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1585931362%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#1585931362%2FProperties%2F1747730993">PAIRING_VARIANT_PASSKEY_CONFIRMATION</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">2</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="312863325%2FProperties%2F1747730993" anchor-label="PAIRING_VARIANT_PIN" id="312863325%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="index.html#312863325%2FProperties%2F1747730993"><span>PAIRING_</span><wbr><span>VARIANT_</span><wbr><span>PIN</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="312863325%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html#312863325%2FProperties%2F1747730993">PAIRING_VARIANT_PIN</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-<a data-name="-1710942485%2FProperties%2F1747730993" anchor-label="SMP_SERVICE_UUID" id="-1710942485%2FProperties%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
-          <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
-            <div class="main-subrow keyValue ">
-              <div class=""><span class="inline-flex">
-                  <div><a href="-s-m-p_-s-e-r-v-i-c-e_-u-u-i-d.html"><span>SMP_</span><wbr><span>SERVICE_</span><wbr><span>UUID</span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1710942485%2FProperties%2F1747730993"></span>
-                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
-                  </span></span></div>
-              <div>
-                <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">val </span><a href="-s-m-p_-s-e-r-v-i-c-e_-u-u-i-d.html"><strike>SMP_SERVICE_UUID</strike></a><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/util/UUID.html">UUID</a></div><div class="brief ">The SMP service UUID.</div></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
       <div data-togglable="FUNCTION">
@@ -283,7 +287,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="add-observer.html"><span class="token function">addObserver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>observer<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-observer/index.html">McuMgrTransport.ConnectionObserver</a></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="add-observer.html"><span class="token function">addObserver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">observer<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-observer/index.html">McuMgrTransport.ConnectionObserver</a></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -313,7 +317,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="change-mode.html"><span class="token function">changeMode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>name<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/String.html">String</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/Nullable.html"><span class="token annotation builtin">Nullable</span></a>&nbsp;</span>callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-mode-change-callback/index.html">McuMgrTransport.ModeChangeCallback</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="change-mode.html"><span class="token function">changeMode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">name<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/String.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-mode-change-callback/index.html">McuMgrTransport.ModeChangeCallback</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -343,7 +347,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#2083304710%2FFunctions%2F1747730993"><span class="token function">connect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="no.nordicsemi.android.ble/ConnectRequest///PointingToDeclaration/">ConnectRequest</span></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="connect.html"><span class="token function">connect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/Nullable.html"><span class="token annotation builtin">Nullable</span></a>&nbsp;</span>callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-callback/index.html">McuMgrTransport.ConnectionCallback</a></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">fun </span><a href="index.html#2083304710%2FFunctions%2F1747730993"><span class="token function">connect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">device<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="no.nordicsemi.android.ble/ConnectRequest///PointingToDeclaration/">ConnectRequest</span></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="connect.html"><span class="token function">connect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-callback/index.html">McuMgrTransport.ConnectionCallback</a></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -388,7 +392,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="get-bluetooth-device.html"><span class="token function">getBluetoothDevice</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></div><div class="brief ">Returns the device set in the constructor.</div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="get-bluetooth-device.html"><span class="token function">getBluetoothDevice</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/android/bluetooth/BluetoothDevice.html">BluetoothDevice</a></div><div class="brief ">Returns the device set in the constructor.</div></div></div>
                 </div>
               </div>
             </div>
@@ -448,7 +452,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><a href="get-scheme.html"><span class="token function">getScheme</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-scheme/index.html">McuMgrScheme</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="get-scheme.html"><span class="token function">getScheme</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-scheme/index.html">McuMgrScheme</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -493,7 +497,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="log.html"><span class="token function">log</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">priority<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>message<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/String.html">String</a></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="log.html"><span class="token function">log</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">priority<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">, </span></span><span class="parameter ">message<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/String.html">String</a></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -523,7 +527,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="remove-observer.html"><span class="token function">removeObserver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>observer<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-observer/index.html">McuMgrTransport.ConnectionObserver</a></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="remove-observer.html"><span class="token function">removeObserver</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">observer<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-transport/-connection-observer/index.html">McuMgrTransport.ConnectionObserver</a></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -553,7 +557,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><div class="block"><div class="block"><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a></div></div><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator"> : </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.response/-mcu-mgr-response/index.html">McuMgrResponse</a><span class="token operator">?</span><span class="token operator">&gt; </span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>payload<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>responseType<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="send.html">T</a></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator"> : </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.response/-mcu-mgr-response/index.html">McuMgrResponse</a><span class="token operator">?</span><span class="token operator">&gt; </span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>payload<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>responseType<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/NonNull.html"><span class="token annotation builtin">NonNull</span></a>&nbsp;</span>callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-callback/index.html">McuMgrCallback</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator"> : </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.response/-mcu-mgr-response/index.html">McuMgrResponse</a><span class="token operator">?</span><span class="token operator">&gt; </span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">payload<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">responseType<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="send.html">T</a></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator"> : </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.response/-mcu-mgr-response/index.html">McuMgrResponse</a><span class="token operator">?</span><span class="token operator">&gt; </span><a href="send.html"><span class="token function">send</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">payload<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-array/index.html">Array</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-byte/index.html">Byte</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">timeout<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-long/index.html">Long</a><span class="token punctuation">, </span></span><span class="parameter ">responseType<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/lang/Class.html">Class</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">callback<span class="token operator">: </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr/-mcu-mgr-callback/index.html">McuMgrCallback</a><span class="token operator">&lt;</span><a href="send.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -598,22 +602,22 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-initial-mtu.html"><span class="token function">setInitialMtu</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/IntRange.html"><span class="token annotation builtin">IntRange</span></a><span class="token punctuation">(</span><span>from<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">23</span></span><span class="token punctuation">, </span></span><wbr><span>to<span class="token operator"> = </span><span class="breakable-word"><span class="token constant">517</span></span></span><wbr><span class="token punctuation">)</span>&nbsp;</span>mtu<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the initial MTU size to be requested upon connection.</div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-initial-mtu.html"><span class="token function">setInitialMtu</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">mtu<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the initial MTU size to be requested upon connection.</div></div></div>
                 </div>
               </div>
             </div>
           </div>
-<a data-name="-1982370347%2FFunctions%2F1747730993" anchor-label="setLogger" id="-1982370347%2FFunctions%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
+<a data-name="-865706882%2FFunctions%2F1747730993" anchor-label="setLogger" id="-865706882%2FFunctions%2F1747730993" data-filterable-set=":mcumgr-ble/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":mcumgr-ble/release" data-filterable-set=":mcumgr-ble/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="set-logger.html"><span>set</span><wbr><span><span>Logger</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1982370347%2FFunctions%2F1747730993"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-865706882%2FFunctions%2F1747730993"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-logger.html"><span class="token function">setLogger</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><a href="https://developer.android.com/reference/kotlin/androidx/annotation/Nullable.html"><span class="token annotation builtin">Nullable</span></a>&nbsp;</span>logger<span class="token operator">: </span><span data-unresolved-link="no.nordicsemi.kotlin.log/Log.Sink///PointingToDeclaration/">Log.Sink</span><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="../../../mcumgr-core/no.nordicsemi.android.mcumgr.log/-category/index.html">Category</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the sink receiving the log entries emitted by this transport.</div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-ble/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-logger.html"><span class="token function">setLogger</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">logger<span class="token operator">: </span>Sink&lt;? super Category&gt;</span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the sink receiving the log entries emitted by this transport.</div></div></div>
                 </div>
               </div>
             </div>

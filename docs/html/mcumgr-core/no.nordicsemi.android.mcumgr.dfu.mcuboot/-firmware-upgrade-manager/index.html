@@ -38,7 +38,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">3.5.0-alpha03
+        <div class="library-version" id="library-version">3.5.0-beta01
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -93,7 +93,7 @@
   <div class="breadcrumbs"><a href="../../index.html">mcumgr-core</a><span class="delimiter">/</span><a href="../index.html">no.nordicsemi.android.mcumgr.dfu.mcuboot</a><span class="delimiter">/</span><span class="current">FirmwareUpgradeManager</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Firmware</span><wbr><span>Upgrade</span><wbr><span><span>Manager</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">FirmwareUpgradeManager</a> : <a href="../../no.nordicsemi.android.mcumgr.dfu/-firmware-upgrade-controller/index.html">FirmwareUpgradeController</a></div><p class="paragraph">Manages a McuManager firmware upgrade. Once initialized, <strong>this object can only perform a single firmware upgrade for a single device to completion</strong>. In other words, the same FirmwareUpgradeManager may start the upload, cancel the upload, and call start once again to restart the firmware upgrade. However, once the upload is completed, the same FirmwareUpgradeManager cannot not be used for subsequent firmware upgrades. </p><p class="paragraph"> Like other MCU managers, FirmwareUpgradeManagers must be initialized with a <a href="../../no.nordicsemi.android.mcumgr/-mcu-mgr-transport/index.html">McuMgrTransport</a> which defines the scheme and implements the transport methods for communicating with the device. FirmwareUpgradeManagers additionally require a callback and the image data to upload. </p><p class="paragraph"> Once initialized, a firmware upgrade is started by calling start, and can be paused, resumed, and canceled using <a href="pause.html">pause</a>, <a href="resume.html">resume</a>, and <a href="cancel.html">cancel</a>.</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">class </span><a href="index.html">FirmwareUpgradeManager</a> : <a href="../../no.nordicsemi.android.mcumgr.dfu/-firmware-upgrade-controller/index.html">FirmwareUpgradeController</a></div><p class="paragraph">Manages a McuManager firmware upgrade. Once initialized, <b>this object can only perform a single firmware upgrade for a single device to completion</b>. In other words, the same FirmwareUpgradeManager may start the upload, cancel the upload, and call start once again to restart the firmware upgrade. However, once the upload is completed, the same FirmwareUpgradeManager cannot not be used for subsequent firmware upgrades. </p><p class="paragraph"> Like other MCU managers, FirmwareUpgradeManagers must be initialized with a <a href="../../no.nordicsemi.android.mcumgr/-mcu-mgr-transport/index.html">McuMgrTransport</a> which defines the scheme and implements the transport methods for communicating with the device. FirmwareUpgradeManagers additionally require a callback and the image data to upload. </p><p class="paragraph"> Once initialized, a firmware upgrade is started by calling <a href="start.html">start</a>, and can be paused, resumed, and canceled using <a href="pause.html">pause</a>, <a href="resume.html">resume</a>, and <a href="cancel.html">cancel</a>.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -129,7 +129,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-mode/index.html">Mode</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-mode/index.html">Mode</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -159,7 +159,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">enum </span><a href="-state/index.html">State</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">enum class </span><a href="-state/index.html">State</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -303,17 +303,17 @@
               </div>
             </div>
           </div>
-<a data-name="1050546699%2FFunctions%2F290092119" anchor-label="setLogger" id="1050546699%2FFunctions%2F290092119" data-filterable-set=":mcumgr-core/release"></a>
+<a data-name="397807594%2FFunctions%2F290092119" anchor-label="setLogger" id="397807594%2FFunctions%2F290092119" data-filterable-set=":mcumgr-core/release"></a>
           <div class="table-row table-row_content" data-filterable-current=":mcumgr-core/release" data-filterable-set=":mcumgr-core/release">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="set-logger.html"><span>set</span><wbr><span><span>Logger</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1050546699%2FFunctions%2F290092119"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="397807594%2FFunctions%2F290092119"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-logger.html"><span class="token function">setLogger</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/Nullable///PointingToDeclaration/"><span class="token annotation builtin">Nullable</span></span>&nbsp;</span>logger<span class="token operator">: </span><span><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/Nullable///PointingToDeclaration/"><span class="token annotation builtin">Nullable</span></span>&nbsp;</span><span data-unresolved-link="no.nordicsemi.kotlin.log/Log.Sink///PointingToDeclaration/">Log.Sink</span><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="../../no.nordicsemi.android.mcumgr.log/-category/index.html">Category</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the sink receiving the log entries emitted by the firmware upgrade.</div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":mcumgr-core/release"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="set-logger.html"><span class="token function">setLogger</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter "><span><span class="token annotation builtin">@</span><span data-unresolved-link="org.jetbrains.annotations/Nullable///PointingToDeclaration/"><span class="token annotation builtin">Nullable</span></span>&nbsp;</span>logger<span class="token operator">: </span>Sink&lt;? super Category&gt;</span></span><span class="token punctuation">)</span></div><div class="brief ">Sets the sink receiving the log entries emitted by the firmware upgrade.</div></div></div>
                 </div>
               </div>
             </div>
