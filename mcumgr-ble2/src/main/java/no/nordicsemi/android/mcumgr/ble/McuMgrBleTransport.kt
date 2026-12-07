@@ -369,6 +369,9 @@ class McuMgrBleTransport @JvmOverloads constructor(
             // connection attempt does not report a disconnection that never happened. The DFU
             // tasks treat onDisconnected() as a signal that a reset completed.
             var wasConnected = false
+            // Set when the device disconnected by itself, e.g. after a reset or a link loss.
+            // The library then reconnects automatically, which must not be cancelled.
+            var linkLost = false
             try {
                 // Report the transport as initializing before connecting, so that it never
                 // looks disconnected while the device is connected - which is how a device
@@ -412,6 +415,7 @@ class McuMgrBleTransport @JvmOverloads constructor(
 
                 // Suspend until the device disconnects.
                 val reason = peripheral.awaitDisconnection()
+                linkLost = true
                 ready.completeExceptionally(reason.toMcuMgrException())
             } catch (e: CancellationException) {
                 throw e
@@ -425,7 +429,11 @@ class McuMgrBleTransport @JvmOverloads constructor(
                     notifyDisconnected()
                 }
                 initializing.value = false
-                peripheral.disconnect()
+                // Do not cancel the reconnection, if the link was lost, so that the application
+                // can keep the connection, e.g. when the device restarts after a firmware update.
+                if (!linkLost) {
+                    peripheral.disconnect()
+                }
                 // Make sure all child coroutines are closed.
                 cancel("Connection closed")
             }
