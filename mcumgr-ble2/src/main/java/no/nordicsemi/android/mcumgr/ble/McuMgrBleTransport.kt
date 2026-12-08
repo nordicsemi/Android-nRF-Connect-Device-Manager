@@ -58,10 +58,11 @@ import kotlin.time.Duration.Companion.seconds
  * An implementation of [McuMgrTransport] for the [BLE][McuMgrScheme.BLE] scheme, built on the
  * Kotlin BLE Library.
  *
- * The transport owns the connection: it connects the device on the first request, attaches
- * [SmpProfile] to it, and disconnects on [release]. Nothing else disconnects the device: when
- * the link is lost the library reconnects automatically, and canceling the scope only stops
- * the transport.
+ * The transport connects the device on the first request, if it is not connected yet, attaches
+ * [SmpProfile] to it, and disconnects on [release] a device that it has connected. When
+ * the application has connected the device before, [release] only stops the SMP service, and
+ * the connection stays as it was. Nothing else disconnects the device: when the link is lost
+ * the library reconnects automatically, and canceling the scope only stops the transport.
  *
  * An application that manages the same `Peripheral` for other purposes can keep doing so - the
  * profiles of the Kotlin BLE Library are independent of each other, so it may attach its own
@@ -163,7 +164,7 @@ class McuMgrBleTransport @JvmOverloads constructor(
         val job: Job,
         /** Completes when the SMP service is ready, or fails when the connection does. */
         val ready: CompletableDeferred<Unit>,
-        /** Set by [release], which is the only thing that disconnects the device. */
+        /** Set by [release], which is the only thing that may disconnect the device. */
         val released: AtomicBoolean,
     ) {
         /**
@@ -371,6 +372,9 @@ class McuMgrBleTransport @JvmOverloads constructor(
         val released = AtomicBoolean(false)
         val job = scope.launch {
             val peripheral = target
+            // The device is disconnected on release() only if this transport connects it. When
+            // the application has already connected it, it also manages the connection.
+            val ownsConnection = peripheral.state.value is ConnectionState.Disconnected
             // Set once the observers have been told the device is connected, so that a failed
             // connection attempt does not report a disconnection that never happened. The DFU
             // tasks treat onDisconnected() as a signal that a reset completed.
@@ -431,12 +435,12 @@ class McuMgrBleTransport @JvmOverloads constructor(
                     notifyDisconnected()
                 }
                 initializing.value = false
-                // Only release() disconnects the device. The job is also cancelled when the
-                // library stops the SMP profile as the link is lost, or when the scope ends.
-                // The device then must not be disconnected: the library reconnects by itself,
-                // e.g. when the device restarts after a firmware update, and the peripheral may
-                // be shared with other features of the application.
-                if (released.get()) {
+                // Only release() disconnects the device, and only if the transport connected it.
+                // The job is also cancelled when the library stops the SMP profile as the link
+                // is lost, or when the scope ends. The device then must not be disconnected:
+                // the library reconnects by itself, e.g. when the device restarts after
+                // a firmware update.
+                if (released.get() && ownsConnection) {
                     peripheral.disconnect()
                 }
                 // Make sure all child coroutines are closed.
@@ -451,7 +455,8 @@ class McuMgrBleTransport @JvmOverloads constructor(
 
     override fun release() {
         synchronized(this) {
-            // Cancelling the job disconnects the device only if it was marked as released.
+            // Cancelling the job disconnects the device only if it was marked as released,
+            // and the transport connected it.
             connection?.let {
                 it.released.set(true)
                 it.job.cancel()
