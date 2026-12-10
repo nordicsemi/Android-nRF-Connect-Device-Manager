@@ -6,7 +6,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -15,7 +18,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import no.nordicsemi.android.mcumgr.McuMgrHeader
 import no.nordicsemi.android.mcumgr.McuMgrScheme
 import no.nordicsemi.android.mcumgr.ble.callback.SmpProtocolSession
@@ -223,13 +225,20 @@ internal class SmpProfile @JvmOverloads constructor(
                 transportLog?.trace { "Obtaining Mcu Manager parameters..." }
                 // Without the buffer size each SMP packet has to fit in a single write.
                 val maxWriteLength = peripheral.maximumWriteValueLength(WriteType.WITHOUT_RESPONSE)
-                val bufferSize = withTimeoutOrNull(mcuMgrParamsTimeout) {
+                val bufferSize = try {
+                    // The timeout starts when the request is sent, not when it's enqueued,
+                    // as other GATT operations may be in progress.
                     smpCharacteristic.waitForValueChange(
                         merge = sar,
+                        timeout = mcuMgrParamsTimeout,
                         trigger = {
                             smpCharacteristic.write(readMcuMgrParams, WriteType.WITHOUT_RESPONSE)
                         }
                     )
+                } catch (e: TimeoutCancellationException) {
+                    // Rethrow when the coroutine itself was cancelled with a timeout.
+                    currentCoroutineContext().ensureActive()
+                    null
                 }
                     ?.let { bytes ->
                         try {

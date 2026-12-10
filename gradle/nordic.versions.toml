@@ -1,6 +1,6 @@
 [versions]
 ble = "2.11.0"
-blek = "2.0.0-beta12"
+blek = "2.0.0-beta13"
 log = "2.6.1"
 scanner = "1.6.0"
 util = "1.2.0"

@@ -36,12 +36,14 @@ kotlin {
 }
 
 dependencies {
-    // Mcu Mgr
+    // Native BLE implementation.
+    implementation(nordic.blek.client.android)
+    
+    // Mcu Mgr BLE transport based on Kotlin BLE library.
     implementation(project(":mcumgr-ble2"))
 
     // Use nRF Cloud Observability feature with native BLE client.
     implementation(project(":observability"))
-    implementation(nordic.blek.client.android)
 
     // Use nRF Cloud OTA feature to check for updates and download images for devices supporting it.
     implementation(project(":ota"))
