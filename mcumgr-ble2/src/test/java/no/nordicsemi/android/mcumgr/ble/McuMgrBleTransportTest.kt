@@ -10,6 +10,7 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
@@ -424,6 +425,40 @@ class McuMgrBleTransportTest {
         // Only the coroutine sharing the state of the transport is left, so that a released
         // transport is not kept by an application using one scope for many transports.
         while (scope.coroutineContext.job.children.count() > 1) delay(10.milliseconds)
+    }
+
+    @Test
+    fun `release disconnects a device connected by the transport`() = transportTest {
+        transport.connect()
+        assertTrue(peripheral.isConnected)
+
+        transport.release()
+
+        peripheral.state.first { !peripheral.isConnected }
+    }
+
+    @Test
+    fun `release keeps a device connected by the application`() = transportTest {
+        manager.connect(peripheral)
+        assertTrue(peripheral.isConnected)
+        transport.connect()
+
+        transport.release()
+
+        // Released, the transport has stopped the SMP service, but not the connection.
+        transport.state.first { it == McuMgrBleTransport.State.Disconnected }
+        delay(500.milliseconds)
+        assertTrue(peripheral.isConnected)
+    }
+
+    @Test
+    fun `canceling the scope keeps the device connected`() = transportTest {
+        transport.connect()
+
+        scope.coroutineContext.job.cancelAndJoin()
+
+        delay(500.milliseconds)
+        assertTrue(peripheral.isConnected)
     }
 
     @Test

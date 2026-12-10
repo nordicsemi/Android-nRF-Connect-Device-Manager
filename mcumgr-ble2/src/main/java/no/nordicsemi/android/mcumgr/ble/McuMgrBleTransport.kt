@@ -49,6 +49,7 @@ import no.nordicsemi.kotlin.ble.core.ConnectionState
 import no.nordicsemi.kotlin.ble.core.exception.BluetoothUnavailableException
 import no.nordicsemi.kotlin.log.Log
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -57,8 +58,11 @@ import kotlin.time.Duration.Companion.seconds
  * An implementation of [McuMgrTransport] for the [BLE][McuMgrScheme.BLE] scheme, built on the
  * Kotlin BLE Library.
  *
- * The transport owns the connection: it connects the device on the first request, attaches
- * [SmpProfile] to it, and disconnects on [release].
+ * The transport connects the device on the first request, if it is not connected yet, attaches
+ * [SmpProfile] to it, and disconnects on [release] a device that it has connected. When
+ * the application has connected the device before, [release] only stops the SMP service, and
+ * the connection stays as it was. Nothing else disconnects the device: when the link is lost
+ * the library reconnects automatically, and canceling the scope only stops the transport.
  *
  * An application that manages the same `Peripheral` for other purposes can keep doing so - the
  * profiles of the Kotlin BLE Library are independent of each other, so it may attach its own
@@ -160,6 +164,8 @@ class McuMgrBleTransport @JvmOverloads constructor(
         val job: Job,
         /** Completes when the SMP service is ready, or fails when the connection does. */
         val ready: CompletableDeferred<Unit>,
+        /** Set by [release], which is the only thing that may disconnect the device. */
+        val released: AtomicBoolean,
     ) {
         /**
          * Held by a request from its turn until it is queued in the SMP service, including while
@@ -363,8 +369,12 @@ class McuMgrBleTransport @JvmOverloads constructor(
         connection?.takeIf { it.job.isActive }?.let { return it }
 
         val ready = CompletableDeferred<Unit>()
+        val released = AtomicBoolean(false)
         val job = scope.launch {
             val peripheral = target
+            // The device is disconnected on release() only if this transport connects it. When
+            // the application has already connected it, it also manages the connection.
+            val ownsConnection = peripheral.state.value is ConnectionState.Disconnected
             // Set once the observers have been told the device is connected, so that a failed
             // connection attempt does not report a disconnection that never happened. The DFU
             // tasks treat onDisconnected() as a signal that a reset completed.
@@ -425,7 +435,14 @@ class McuMgrBleTransport @JvmOverloads constructor(
                     notifyDisconnected()
                 }
                 initializing.value = false
-                peripheral.disconnect()
+                // Only release() disconnects the device, and only if the transport connected it.
+                // The job is also cancelled when the library stops the SMP profile as the link
+                // is lost, or when the scope ends. The device then must not be disconnected:
+                // the library reconnects by itself, e.g. when the device restarts after
+                // a firmware update.
+                if (released.get() && ownsConnection) {
+                    peripheral.disconnect()
+                }
                 // Make sure all child coroutines are closed.
                 cancel("Connection closed")
             }
@@ -433,13 +450,17 @@ class McuMgrBleTransport @JvmOverloads constructor(
         // The block above does not run at all when the job is canceled before it starts,
         // for example by release() right after a request. The requests still have to fail.
         job.invokeOnCompletion { ready.completeExceptionally(McuMgrDisconnectedException()) }
-        return Connection(job, ready).also { connection = it }
+        return Connection(job, ready, released).also { connection = it }
     }
 
     override fun release() {
         synchronized(this) {
-            // Cancelling the job disconnects the device.
-            connection?.job?.cancel()
+            // Cancelling the job disconnects the device only if it was marked as released,
+            // and the transport connected it.
+            connection?.let {
+                it.released.set(true)
+                it.job.cancel()
+            }
             connection = null
         }
     }
@@ -468,7 +489,7 @@ class McuMgrBleTransport @JvmOverloads constructor(
                 callback?.onError(McuMgrDisconnectedException())
                 throw e
             } catch (e: Exception) {
-                LOG.error(e) { "Device advertising as 'name' not found" }
+                LOG.error(e) { "Device advertising as '$name' not found" }
                 callback?.onError(e.toMcuMgrException())
             }
         }
