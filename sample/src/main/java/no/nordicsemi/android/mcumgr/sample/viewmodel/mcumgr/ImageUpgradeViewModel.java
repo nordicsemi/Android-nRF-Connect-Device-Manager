@@ -28,6 +28,7 @@ import no.nordicsemi.android.mcumgr.McuMgrTransport;
 import no.nordicsemi.android.mcumgr.dfu.FirmwareUpgradeCallback;
 import no.nordicsemi.android.mcumgr.dfu.FirmwareUpgradeController;
 import no.nordicsemi.android.mcumgr.dfu.FirmwareUpgradeSettings;
+import no.nordicsemi.android.mcumgr.dfu.ZipPackage;
 import no.nordicsemi.android.mcumgr.dfu.mcuboot.FirmwareUpgradeManager;
 import no.nordicsemi.android.mcumgr.dfu.mcuboot.model.ImageSet;
 import no.nordicsemi.android.mcumgr.dfu.suit.SUITUpgradeManager;
@@ -41,7 +42,6 @@ import no.nordicsemi.android.mcumgr.sample.graph.ThroughputParameters;
 import no.nordicsemi.android.mcumgr.sample.profile.LegacyDeviceInfoProfile;
 import no.nordicsemi.kotlin.ble.client.android.ConnectionPriority;
 import kotlinx.coroutines.CoroutineScope;
-import no.nordicsemi.android.mcumgr.sample.utils.ZipPackage;
 import no.nordicsemi.android.mcumgr.sample.viewmodel.SingleLiveEvent;
 import no.nordicsemi.android.ota.DeviceInfo;
 import no.nordicsemi.android.ota.OtaManager;
@@ -373,31 +373,14 @@ public class ImageUpgradeViewModel extends McuMgrViewModel {
         // If SUIT is not supported by the device, the image will be uploaded using Image Manager.
         onSuitNotSupported = () -> {
             onSuitNotSupported = null;
-            ImageSet images;
+            final ImageSet images;
             try {
-                // The following supports Mcu Manager Image and a standalone SUIT envelope.
-                images = new ImageSet().add(data);
-            } catch (final Exception e) {
-                try {
-                    final ZipPackage zip = new ZipPackage(data);
-                    final byte[] envelope = zip.getSuitEnvelope();
-                    if (envelope != null) {
-                        // SUIT envelope and cache images can also be sent using Image Manager.
-                        // For example for device recovery.
-                        images = new ImageSet().add(envelope);
-                        // Check if the ZIP contains cache images.
-                        final CacheImageSet cacheImages = zip.getCacheBinaries();
-                        if (cacheImages != null) {
-                            images.set(cacheImages.getImages());
-                        }
-                    } else {
-                        images = zip.getBinaries();
-                    }
-                } catch (final Exception e1) {
-                    Timber.e(e, "Invalid image file");
-                    errorLiveData.setValue(new McuMgrException("Invalid image file."));
-                    return;
-                }
+                // This supports an MCU Manager image, a standalone SUIT envelope and a ZIP file.
+                images = ZipPackage.toImageSet(data);
+            } catch (final McuMgrException e) {
+                Timber.e(e, "Invalid image file");
+                errorLiveData.setValue(e);
+                return;
             }
             upgradeWithImageManager(images, mode, eraseSettings, estimatedSwapTime, windowCapacity, memoryAlignment);
         };

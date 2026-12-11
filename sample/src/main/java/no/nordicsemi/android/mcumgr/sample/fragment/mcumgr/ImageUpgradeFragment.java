@@ -31,6 +31,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.inject.Inject;
 
+import no.nordicsemi.android.mcumgr.dfu.ZipPackage;
 import no.nordicsemi.android.mcumgr.dfu.mcuboot.FirmwareUpgradeManager;
 import no.nordicsemi.android.mcumgr.dfu.mcuboot.model.ImageSet;
 import no.nordicsemi.android.mcumgr.dfu.mcuboot.model.TargetImage;
@@ -47,7 +48,6 @@ import no.nordicsemi.android.mcumgr.sample.dialog.SelectBinaryDialogFragment;
 import no.nordicsemi.android.mcumgr.sample.dialog.WarningDialogFragment;
 import no.nordicsemi.android.mcumgr.sample.graph.ThroughputParameters;
 import no.nordicsemi.android.mcumgr.sample.utils.StringUtils;
-import no.nordicsemi.android.mcumgr.sample.utils.ZipPackage;
 import no.nordicsemi.android.mcumgr.sample.viewmodel.mcumgr.ImageUpgradeViewModel;
 import no.nordicsemi.android.mcumgr.sample.viewmodel.mcumgr.McuMgrViewModelFactory;
 import no.nordicsemi.android.ota.DownloadCallback;
