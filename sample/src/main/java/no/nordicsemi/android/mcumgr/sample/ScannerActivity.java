@@ -6,6 +6,7 @@
 
 package no.nordicsemi.android.mcumgr.sample;
 
+import android.bluetooth.BluetoothAdapter;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -37,6 +38,8 @@ import no.nordicsemi.android.mcumgr.sample.di.Injectable;
 import no.nordicsemi.android.mcumgr.sample.fragment.scanner.SavedDevicesFragment;
 import no.nordicsemi.android.mcumgr.sample.fragment.scanner.ScannerFragment;
 
+import java.util.Locale;
+
 public class ScannerActivity extends AppCompatActivity implements Injectable {
     // This flag is false when the app is first started (cold start).
     // In this case, the animation will be fully shown (1 sec).
@@ -45,6 +48,15 @@ public class ScannerActivity extends AppCompatActivity implements Injectable {
     private static boolean coldStart = true;
 
     private static final String PREF_INTRO = "introShown";
+
+    /**
+     * An optional extra of the Intent starting this Activity: the Bluetooth address (MAC) of
+     * a device to connect to.
+     * <p>
+     * It lets other apps, e.g. nRF Toolbox, open the device in this app. The address is enough
+     * to connect, as a device is not scanned for.
+     */
+    public static final String EXTRA_DEVICE_ADDRESS = "no.nordicsemi.android.mcumgr.extra.DEVICE_ADDRESS";
 
     private Fragment scannerFragment;
     private Fragment savedFragment;
@@ -143,6 +155,39 @@ public class ScannerActivity extends AppCompatActivity implements Injectable {
             scannerFragment = getSupportFragmentManager().findFragmentByTag("scanner");
             savedFragment = getSupportFragmentManager().findFragmentByTag("saved");
         }
+
+        // Not on re-creation, as the device would be opened again.
+        if (savedInstanceState == null) {
+            connectToRequestedDevice(getIntent());
+        }
+    }
+
+    @Override
+    protected void onNewIntent(@NonNull final Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        connectToRequestedDevice(intent);
+    }
+
+    /**
+     * Opens the device given in the {@link #EXTRA_DEVICE_ADDRESS} extra of the Intent, if any.
+     */
+    private void connectToRequestedDevice(@NonNull final Intent intent) {
+        final String address = intent.getStringExtra(EXTRA_DEVICE_ADDRESS);
+        if (address == null) {
+            return;
+        }
+        // Handle it just once.
+        intent.removeExtra(EXTRA_DEVICE_ADDRESS);
+
+        final String macAddress = address.toUpperCase(Locale.US);
+        final BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+        if (adapter == null || !BluetoothAdapter.checkBluetoothAddress(macAddress)) {
+            return;
+        }
+        final Intent launchMain = new Intent(this, MainActivity.class);
+        launchMain.putExtra(MainActivity.EXTRA_DEVICE, adapter.getRemoteDevice(macAddress));
+        startActivity(launchMain);
     }
 
     @Override
