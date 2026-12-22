@@ -1,16 +1,22 @@
 name: Release
+# The title of the run in the list of runs, e.g. "Release 3.4.0.1 (app only) [dry run]".
+run-name: Release ${{ inputs.version }} (${{ inputs.release-type }})${{ inputs.dry-run && ' [dry run]' || '' }}
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release, e.g. 3.5.0-alpha01'
+        description: 'Version to release, e.g. 3.5.0-alpha01. For an app only release, 4 numbers: e.g. 3.4.0.1'
         required: true
         type: string
-      deploy:
-        description: 'Deploy the sample app to Google Play (Internal)'
-        required: false
-        type: boolean
-        default: true
+      release-type:
+        description: 'What to release'
+        required: true
+        type: choice
+        options:
+          - 'library and app'
+          - 'app only'
+          - 'library only'
+        default: 'library and app'
       dry-run:
         description: 'Dry run'
         required: false
@@ -27,11 +33,15 @@ env:
   RELEASE_VERSION: ${{ inputs.version }}
   # The branch to release.
   BRANCH: ${{ github.ref_name }}
+  # 'library and app', 'app only' or 'library only'.
+  RELEASE_TYPE: ${{ inputs.release-type }}
   # When true, nothing is pushed, tagged, published or uploaded.
   DRY_RUN: ${{ inputs.dry-run }}
 # The release is made in stages. Each one depends on the previous one, so the graph shows where
 # it failed. After fixing the problem, use "Re-run failed jobs" to continue from that stage.
 # Publish (Maven Central) and Deploy (Google Play) run in parallel, after the tag is created.
+# An app only release skips the documentation and Publish, a library only release skips Deploy.
+# The tests are run for every type of the release.
 jobs:
   check:
     name: Check
@@ -46,7 +56,19 @@ jobs:
             echo "::error::Run this workflow on a branch: choose the branch in \"Use workflow from\"."
             exit 1
           fi
-          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+          if [[ "$RELEASE_TYPE" == "app only" ]]; then
+            # An app only release has a 4th number, so it is not confused with a release of the
+            # libraries: 3.4.0.1 is the first app only release after the libraries version 3.4.0.
+            if [[ ! "$RELEASE_VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\.[0-9]+$ ]]; then
+              echo "::error::'$RELEASE_VERSION' is not a valid version of an app only release, e.g. 3.4.0.1."
+              exit 1
+            fi
+            library_version="${BASH_REMATCH[1]}"
+            if ! gh api "repos/${{ github.repository }}/git/ref/tags/$library_version" > /dev/null 2>&1; then
+              echo "::error::The library version $library_version was not released. An app only release is based on a released version."
+              exit 1
+            fi
+          elif [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
             echo "::error::'$RELEASE_VERSION' is not a valid version, e.g. 3.5.0 or 3.5.0-alpha01."
             exit 1
           fi
@@ -59,6 +81,27 @@ jobs:
               exit 1
             fi
           fi
+      # Shows the parameters of the release at the top of the page of the run.
+      - shell: bash
+        run: |
+          case "$RELEASE_TYPE" in
+            "library and app") steps="Test, Docs, Tag, Publish (Maven Central), Deploy (Google Play), GitHub release" ;;
+            "library only")    steps="Test, Docs, Tag, Publish (Maven Central), GitHub release" ;;
+            "app only")        steps="Test, Tag, Deploy (Google Play), GitHub release (not the latest)" ;;
+          esac
+          {
+            echo "## Release $RELEASE_VERSION"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Version | \`$RELEASE_VERSION\` |"
+            echo "| Release type | $RELEASE_TYPE |"
+            echo "| Branch | \`$BRANCH\` |"
+            echo "| Dry run | $DRY_RUN |"
+            echo "| Stages | $steps |"
+            echo
+            echo "Version $RELEASE_VERSION is valid and the tag is free: the checks passed."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   test:
     name: Test
@@ -86,6 +129,8 @@ jobs:
   docs:
     name: Docs
     needs: test
+    # The documentation is of the libraries, so an app only release does not change it.
+    if: ${{ inputs.release-type != 'app only' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
@@ -124,6 +169,8 @@ jobs:
   tag:
     name: Tag
     needs: docs
+    # Docs is skipped for an app only release, but Test is not.
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -145,6 +192,8 @@ jobs:
   publish:
     name: Publish
     needs: tag
+    # Skipped for an app only release.
+    if: ${{ !failure() && !cancelled() && inputs.release-type != 'app only' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -182,8 +231,8 @@ jobs:
   deploy:
     name: Deploy
     needs: tag
-    # Skipped when the app should not be deployed to Google Play, e.g. for a library-only release.
-    if: ${{ inputs.deploy }}
+    # Skipped for a library only release.
+    if: ${{ !failure() && !cancelled() && inputs.release-type != 'library only' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
@@ -221,8 +270,9 @@ jobs:
 
   github-release:
     name: GitHub release
-    needs: [publish, deploy]
-    if: ${{ !cancelled() && needs.publish.result == 'success' && (needs.deploy.result == 'success' || needs.deploy.result == 'skipped') }}
+    needs: [tag, publish, deploy]
+    # Publish and Deploy may be skipped, depending on the type of the release, but not failed.
+    if: ${{ !cancelled() && needs.tag.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.publish.result) && contains(fromJSON('["success","skipped"]'), needs.deploy.result) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -230,9 +280,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      # Created only after the libraries were published and, unless it was skipped, the app was
-      # deployed. The release uses the tag pushed by the Tag stage, and its notes list the pull
-      # requests merged since the previous tag.
+      # Created only after the libraries were published and the app was deployed, unless they were
+      # skipped for this type of release. The release uses the tag pushed by the Tag stage, and its
+      # notes list the pull requests merged since the previous tag.
       - shell: bash
         run: |
           if [[ "$DRY_RUN" == "true" ]]; then
@@ -246,6 +296,11 @@ jobs:
             if [[ "$RELEASE_VERSION" == *-* ]]; then
               prerelease="--prerelease"
             fi
+            # An app only release must not become the latest release, which is the libraries'.
+            latest=""
+            if [[ "$RELEASE_TYPE" == "app only" ]]; then
+              latest="--latest=false"
+            fi
             gh release create "$RELEASE_VERSION" --repo "${{ github.repository }}" \
-              --title "$RELEASE_VERSION" --generate-notes --verify-tag $prerelease
+              --title "$RELEASE_VERSION" --generate-notes --verify-tag $prerelease $latest
           fi
